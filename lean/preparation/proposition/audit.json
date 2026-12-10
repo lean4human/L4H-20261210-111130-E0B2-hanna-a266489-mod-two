@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient expansion begins at j = 0, as confirmed by OFFSET 0,3 and the constant term shown in the OEIS example.",
+      "clause": "integer-series",
+      "conclusion": "This binder supplies the series whose coefficients occur in the parity goal. It adds no new conjecture or analytic convergence requirement.",
+      "definitions": "The source uses an ordinary generating function. Lean writes the underlying series as PowerSeries ℤ and its degree-j coefficient as coeff j A.",
+      "dependencies": "OEIS A266489 heading, OFFSET, EXAMPLE and PARI recurrence identify ordinary integer coefficients. PowerSeries models that algebraic domain.",
+      "hypotheses": "Integer coefficients belong to the ambient type. The two coefficient equalities and the diagonal vanishing remain hypotheses after this binder.",
+      "nonvacuity": "The fixed generating_equation at parameter 2 supplies normalization and the diagonal identity for an actual series in PowerSeries ℤ.",
+      "quantifiers": "The outer binder ranges over every integer-coefficient formal power series. The subsequent assumptions select the normalized solution.",
+      "scope_and_credit": "This is the series of Paul D. Hanna’s OEIS A266489. Its exponent n and initial coefficient 2 in degree two distinguish it from A395833.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and degree one both have coefficient 1. The bound 2 ≤ n excludes these two odd coefficients from the conclusion.",
+      "clause": "normalization",
+      "conclusion": "The initial equalities identify the series to which C2 applies. The parity conclusion begins at degree two.",
+      "definitions": "The occurrences of a(0) and a(1) mean the constant and linear coefficients. Lean uses coeff 0 A and coeff 1 A respectively.",
+      "dependencies": "The constant coefficient 1 identifies the unit used by invOfUnit A 1. The separate linear coefficient 1 fixes the source normalization.",
+      "hypotheses": "Both equalities are assumptions, matching the leading terms 1 + x in EXAMPLE and the initial list [1, 1] in the PARI program.",
+      "nonvacuity": "At parameter 2, generating_equation gives coeff 0 and coeff 1 equal to 1 for the same constructed series that satisfies diagonal vanishing.",
+      "quantifiers": "The normalization applies to the same series A throughout, using two fixed indices rather than a condition on all coefficients.",
+      "scope_and_credit": "The normalization comes from Hanna’s A266489 entry. TrureTuring supplies the formal existence and uniqueness declarations for this series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No diagonal condition is imposed for n = 0 or n = 1. At n = 2 the substitution uses denominator A(x)^2 and extracts degree two.",
+      "clause": "diagonal-vanishing",
+      "conclusion": "The zero on this line is the diagonal coefficient of the composition. The goal instead asserts divisibility of coeff n A itself.",
+      "definitions": "The same n is the extracted degree and the power in the denominator. Under coeff 0 A = 1, X times the nth inverse power is x/A(x)^n.",
+      "dependencies": "The defining relation is the OEIS heading at line 131. Mathematical composition uses invertibility from the constant coefficient and the factor X.",
+      "hypotheses": "The vanishing is a hypothesis for the entire normalized series. Lean takes the full universally quantified condition before the parity goal.",
+      "nonvacuity": "Generating_equation at parameter 2 supplies every such equality, with (2 − 1)(n − 1) + 1 equal to n on the full relevant range.",
+      "quantifiers": "A single A satisfies the diagonal condition at every integer n > 1. The restricted integers correspond exactly to naturals satisfying 1 < n.",
+      "scope_and_credit": "The exponent n is the A266489 definition attributed to Hanna. The exponent 2n − 1 of A395833 describes a different normalized series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At inner degree zero the factor X forces coefficient zero for every power used. This reasoning holds even for the zeroth inverse power.",
+      "clause": "composition-domain",
+      "conclusion": "The composition is a well-defined integer power series, so the degree-n extraction in the diagonal premise has its intended algebraic meaning.",
+      "definitions": "A unit constant coefficient gives a formal inverse. Multiplication by X raises the order by at least one, giving an inner series of constant coefficient zero.",
+      "dependencies": "The frozen target imports Mathlib PowerSeries substitution and inverse operations. They express formal composition and inversion at the coefficient unit 1.",
+      "hypotheses": "The existing constant coefficient equality gives invertibility. The factor X gives the required zero constant term without adding a hypothesis.",
+      "nonvacuity": "The parameter-2 series supplied by generating_equation meets the stated constant-term condition, so the composition also applies to that witness.",
+      "quantifiers": "The explanation applies to the inner argument for each index used in the diagonal condition and to the same normalized outer series A.",
+      "scope_and_credit": "The frozen README makes the algebraic domain of Hanna’s written substitution explicit. It introduces no separate proposition to prove.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered index is exactly two and the bound is inclusive. The conjecture leaves the fixed odd coefficients at indices zero and one outside its range.",
+      "clause": "parity",
+      "conclusion": "The requested direction proves the universal parity assertion. The integer divisor is 2 and the dividend is the original series coefficient.",
+      "definitions": "For an integer coefficient a(n), congruence to zero modulo 2 is equivalent to 2 dividing that coefficient. The Lean divisor is the integer 2.",
+      "dependencies": "OEIS COMMENTS C2 supplies the assertion. For the proof citation, generating_unique and hanna_conjecture_a266489 transfer the full result to A.",
+      "hypotheses": "The parity goal uses the same A as both initial equalities and the universal diagonal condition. It retains all of those hypotheses.",
+      "nonvacuity": "The parameter-2 existence theorem ensures the antecedent is realized. Uniqueness identifies every admissible series with that normalized series.",
+      "quantifiers": "For each qualified A, the result holds at every integer n ≥ 2. The Lean binder over naturals with the same lower bound covers exactly those indices.",
+      "scope_and_credit": "Paul D. Hanna posed C2 in OEIS A266489. TrureTuring proved the registered parity result. C1 asks for index divisibility in a separate intake.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fa1f52bf3351f4884a477d69beb4ce016bc3b486e4521007febcd9ce6575ddd",
+  "repository": "lean4human/L4H-20261210-111130-E0B2-hanna-a266489-mod-two",
+  "reviewer_operation": "site-review-ciwhfQQlNgTHQhcsCGwWolrH9NaMWl1oKzAiDJL7piE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README sections for the original statement and definitions cover the integer series, the two initial coefficients, all diagonal equalities, the domain of substitution and the full C2 parity conclusion. The archived heading, OFFSET, EXAMPLE, PARI program and COMMENTS support these clauses. Both index ranges begin at two, and the parameter-2 existence and uniqueness declarations identify the normalized series. The separate C1 and A395833 claims have their own coordinates.",
+  "source_digest": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111130-E0B2-hanna-a266489-mod-two",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and, for every integer $n>1$,\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^n}\\right)=0.$$\n\nProve that $a(n)\\equiv 0\\pmod{2}$ for every integer $n\\ge 2$.",
+          "title": "Hanna’s modulo 2 conjecture for OEIS A266489 (C2)",
+          "value": "The conjecture identifies the reduction of the entire generating series modulo $2$ as $1+x$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$，且 $a(0)=a(1)=1$。对每个整数 $n>1$，假设\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^n}\\right)=0.$$\n\n证明对每个整数 $n\\ge 2$ 都有 $a(n)\\equiv 0\\pmod{2}$。",
+          "title": "Hanna 的 OEIS A266489 模 2 猜想（C2）",
+          "value": "该猜想断言整个生成级数模 $2$ 后恰为 $1+x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A266489, COMMENTS, conjecture (C2), “(C2) a(n) == 0 (mod 2) for n>=2.” The entry heading gives the defining equation. OFFSET and EXAMPLE identify the initial coefficients.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A266489. TrureTuring proved the congruence for every index n ≥ 2. Its defining-equation and uniqueness theorems at parameter 2 identify the constructed series with the normalized OEIS series.",
+        "revision": "2c85806c1d03823ceff6b424703e04c4413ed4af",
+        "sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55"
+      },
+      "state": "preparing",
+      "target_digest": "a9723d0df47adc86c94e2d8afd5f9e9247d11f86f1729829354dfda1b47cb3a6"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "该猜想断言整个生成级数模 $2$ 后恰为 $1+x$。"
         }
       },
+      "review": {
+        "boundary_cases": "The two fixed coefficients in degrees zero and one are 1. The diagonal premise and the parity conclusion both first apply in degree two.",
+        "correspondence": {
+          "conclusion": "For every n ≥ 2 the integer 2 divides the degree-n coefficient of A. This is equivalent to C2’s congruence to zero modulo 2.",
+          "correspondence": "The outer universal binder and implications express C2 for any series meeting the source characterization. The fixed uniqueness theorem identifies every such series with the constructed parameter-2 series.",
+          "definitions": "The series is an ordinary formal power series over the integers. Coefficient extraction is coeff, and the inner argument uses the inverse at the unit constant term 1.",
+          "hypotheses": "The first two coefficients are 1. For every n > 1 the coefficient of degree n in the composition at x/A(x)^n vanishes.",
+          "reviewer": "site-review-ciwhfQQlNgTHQhcsCGwWolrH9NaMWl1oKzAiDJL7piE",
+          "scope": "Hanna’s A266489 C2 is the sole registered conjecture. A266489 C1 and the two conjectures of A395833 have separate locations and permanent IDs.",
+          "source_statement": "OEIS A266489 COMMENTS line 204 poses C2 for every n ≥ 2. The heading line 131 gives the diagonal equation and EXAMPLE line 252 gives the initial terms."
+        },
+        "dependencies": "Mathlib supplies the formal series operations in the target. The upstream normalized construction, uniqueness and named parity theorem justify the identification and existing proof citation.",
+        "domains": "A belongs to PowerSeries ℤ. All index bounds in the original statement are above one, so the restricted integer indices in the manuscript and the Lean natural indices agree.",
+        "evidence": {
+          "audit_sha256": "9f33f7d2a0eb698f8114e8d6f02e67dc69f4ad6863be8927ebe350334188ce14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fa1f52bf3351f4884a477d69beb4ce016bc3b486e4521007febcd9ce6575ddd"
+        },
+        "nonvacuity": "The fixed generating_equation for parameter 2 exhibits a normalized series satisfying every diagonal condition. In that range its affine exponent equals n.",
+        "preparer": "site-publication-2c85806c1d03823ceff6b424703e04c4413ed4af",
+        "reviewer": "site-review-ciwhfQQlNgTHQhcsCGwWolrH9NaMWl1oKzAiDJL7piE",
+        "source_sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55",
+        "target_digest": "a9723d0df47adc86c94e2d8afd5f9e9247d11f86f1729829354dfda1b47cb3a6"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2c85806c1d03823ceff6b424703e04c4413ed4af",
         "sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9723d0df47adc86c94e2d8afd5f9e9247d11f86f1729829354dfda1b47cb3a6"
     }
   }

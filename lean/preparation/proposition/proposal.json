@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$",
+      "id": "integer-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "normalization",
+      "lean_fragment": "coeff 0 A = 1 → coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n>1$,\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^n}\\right)=0.$$",
+      "id": "diagonal-vanishing",
+      "lean_fragment": "(∀ n : ℕ, 1 < n → coeff n (A.subst (X * invOfUnit A 1 ^ n)) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization $a(0)=1$ makes $A(x)$ invertible in $\\mathbb{Z}[[x]]$. The inner series $x/A(x)^n$ has zero coefficient at degree zero, so formal composition is defined.",
+      "id": "composition-domain",
+      "lean_fragment": "A.subst (X * invOfUnit A 1 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 0\\pmod{2}$ for every integer $n\\ge 2$.",
+      "id": "parity",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → (2 : ℤ) ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c85806c1d03823ceff6b424703e04c4413ed4af",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full C2 assertion over the normalized integer formal series and encodes congruence to zero by integer divisibility.",
+      "credit": "Paul D. Hanna posed C2 in The On-Line Encyclopedia of Integer Sequences, A266489, whose AUTHOR field dates the entry to 7 February 2016. TrureTuring supplied the formal proof and the normalization and uniqueness results used to identify the series.",
+      "motivation": "Parity gives a complete description of this generating series after coefficientwise reduction modulo 2. The normalized series reduces to $1+x$.",
+      "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and, for every integer $n>1$,\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^n}\\right)=0.$$\n\nProve that $a(n)\\equiv 0\\pmod{2}$ for every integer $n\\ge 2$.",
+      "title": "Hanna’s modulo 2 conjecture for OEIS A266489 (C2)"
+    },
+    "zh": {
+      "contribution": "形式化目标准确收录归一化整数形式幂级数的 C2 全称结论，并用整数整除表达模 2 同余于零。",
+      "credit": "Paul D. Hanna 在《整数数列在线百科全书》A266489 的 COMMENTS 栏提出 C2。AUTHOR 栏所载 2016 年 2 月 7 日是条目日期。TrureTuring 给出了形式化证明及识别该归一化级数所需的存在性和唯一性结果。",
+      "motivation": "偶性条件给出了整个生成级数逐系数模 2 约化后的形状。归一化级数约化后恰为 $1+x$。",
+      "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$，且 $a(0)=a(1)=1$。对每个整数 $n>1$，假设\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^n}\\right)=0.$$\n\n证明对每个整数 $n\\ge 2$ 都有 $a(n)\\equiv 0\\pmod{2}$。",
+      "title": "Hanna 的 OEIS A266489 模 2 猜想（C2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111130-E0B2-hanna-a266489-mod-two",
+  "review_scope": {
+    "boundary_cases": "The two fixed coefficients in degrees zero and one are 1. The diagonal premise and the parity conclusion both first apply in degree two.",
+    "correspondence": {
+      "conclusion": "For every n ≥ 2 the integer 2 divides the degree-n coefficient of A. This is equivalent to C2’s congruence to zero modulo 2.",
+      "correspondence": "The outer universal binder and implications express C2 for any series meeting the source characterization. The fixed uniqueness theorem identifies every such series with the constructed parameter-2 series.",
+      "definitions": "The series is an ordinary formal power series over the integers. Coefficient extraction is coeff, and the inner argument uses the inverse at the unit constant term 1.",
+      "hypotheses": "The first two coefficients are 1. For every n > 1 the coefficient of degree n in the composition at x/A(x)^n vanishes.",
+      "reviewer": "site-review-ciwhfQQlNgTHQhcsCGwWolrH9NaMWl1oKzAiDJL7piE",
+      "scope": "Hanna’s A266489 C2 is the sole registered conjecture. A266489 C1 and the two conjectures of A395833 have separate locations and permanent IDs.",
+      "source_statement": "OEIS A266489 COMMENTS line 204 poses C2 for every n ≥ 2. The heading line 131 gives the diagonal equation and EXAMPLE line 252 gives the initial terms."
+    },
+    "dependencies": "Mathlib supplies the formal series operations in the target. The upstream normalized construction, uniqueness and named parity theorem justify the identification and existing proof citation.",
+    "domains": "A belongs to PowerSeries ℤ. All index bounds in the original statement are above one, so the restricted integer indices in the manuscript and the Lean natural indices agree.",
+    "nonvacuity": "The fixed generating_equation for parameter 2 exhibits a normalized series satisfying every diagonal condition. In that range its affine exponent equals n.",
+    "preparer": "site-publication-2c85806c1d03823ceff6b424703e04c4413ed4af",
+    "reviewer": "site-review-ciwhfQQlNgTHQhcsCGwWolrH9NaMWl1oKzAiDJL7piE",
+    "source_sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55",
+    "target_digest": "a9723d0df47adc86c94e2d8afd5f9e9247d11f86f1729829354dfda1b47cb3a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A266489, COMMENTS, conjecture (C2), “(C2) a(n) == 0 (mod 2) for n>=2.” The entry heading gives the defining equation. OFFSET and EXAMPLE identify the initial coefficients.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A266489. TrureTuring proved the congruence for every index n ≥ 2. Its defining-equation and uniqueness theorems at parameter 2 identify the constructed series with the normalized OEIS series.",
+    "revision": "2c85806c1d03823ceff6b424703e04c4413ed4af",
+    "sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55"
+  },
+  "source_digest": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55",
+  "sources": {
+    "README.md": {
+      "sha256": "fccb6d410c149aea228c531a5b01bee6e609309b3f1d7abed849f6d1ae828e55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), coeff 0 A = 1 → coeff 1 A = 1 →\n    (∀ n : ℕ, 1 < n → coeff n (A.subst (X * invOfUnit A 1 ^ n)) = 0) →\n    ∀ n : ℕ, 2 ≤ n → (2 : ℤ) ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "a9723d0df47adc86c94e2d8afd5f9e9247d11f86f1729829354dfda1b47cb3a6"
+  },
+  "target_id": "proposition"
+}
